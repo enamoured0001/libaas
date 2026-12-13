@@ -74,7 +74,7 @@ router.get('/config', (_request, response) => {
 
 router.get('/outfits', async (request, response, next) => {
   try {
-    const filter = { status: 'approved' }
+    const filter = { status: 'approved', available: true }
     const category = parseFilter(request.query.category, CATEGORIES)
     const occasion = parseFilter(request.query.occasion, OCCASIONS)
     const size = parseFilter(request.query.size, SIZES)

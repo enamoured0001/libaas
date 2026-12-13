@@ -4,6 +4,15 @@
   background: var(--lilac);
 }
 
+#main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.collection-section {
+  order: -1;
+}
+
 .skip-link {
   position: fixed;
   z-index: 20;
@@ -468,7 +477,11 @@ h3 {
 }
 
 .collection-section {
-  padding-block: 97px 100px;
+  padding-block: 30px 80px;
+}
+
+.collection-section .section-heading h2 {
+  font-size: clamp(30px, 3vw, 38px);
 }
 
 .section-heading {
@@ -1565,7 +1578,7 @@ a.whatsapp-button:hover {
   }
 
   .collection-section {
-    padding-block: 63px 65px;
+    padding-block: 25px 65px;
   }
 
   .section-heading {
@@ -1577,6 +1590,10 @@ a.whatsapp-button:hover {
   .how-heading h2 {
     font-size: 36px;
     letter-spacing: -1.4px;
+  }
+
+  .collection-section .section-heading h2 {
+    font-size: 30px;
   }
 
   .section-aside {

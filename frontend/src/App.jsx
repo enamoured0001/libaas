@@ -508,10 +508,10 @@ function Storefront() {
         <section className="collection-section" id="collection">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">THE GOOD STUFF, ON REPEAT</p>
-              <h2>Find your <em>occasion</em> look</h2>
+              <p className="eyebrow">AVAILABLE TO RENT IN DELHI</p>
+              <h2>Find your <em>next look</em></h2>
             </div>
-            <p className="section-aside">A little more special.<br />A lot less wasteful.</p>
+            <p className="section-aside">Browse by style or occasion.</p>
           </div>
 
           <div className="category-row" aria-label="Filter by category">
