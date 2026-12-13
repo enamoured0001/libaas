@@ -57,6 +57,14 @@ body {
   color: var(--ink);
   font-size: 15px;
   line-height: 1.55;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+*,
+*::before,
+*::after {
+  transition: color 320ms ease, background-color 320ms ease, border-color 320ms ease,
+    box-shadow 320ms ease, fill 320ms ease, stroke 320ms ease;
 }
 
 body.dialog-open {
