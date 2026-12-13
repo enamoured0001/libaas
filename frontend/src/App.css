@@ -1674,6 +1674,13 @@ a.whatsapp-button:hover {
     aspect-ratio: 0.72;
   }
 
+  .outfit-card-photo,
+  .dialog-main-photo,
+  .thumbnail-photo {
+    object-fit: contain;
+    background: var(--surface-soft);
+  }
+
   .outfit-card-copy {
     gap: 6px;
     padding: 11px 10px 12px;
