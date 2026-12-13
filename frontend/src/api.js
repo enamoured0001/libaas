@@ -31,3 +31,10 @@ export async function getPublicConfig(signal) {
   const response = await fetch(`${apiBaseUrl}/api/config`, { signal })
   return readJson(response, 'Booking contact is temporarily unavailable.')
 }
+
+export function submitOutfit(formData) {
+  return fetch(`${apiBaseUrl}/api/submissions`, {
+    method: 'POST',
+    body: formData,
+  })
+}

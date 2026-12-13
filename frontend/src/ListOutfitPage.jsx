@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { getPublicConfig } from './api.js'
+import { getPublicConfig, submitOutfit } from './api.js'
 import { calculateCustomerPrice, getPhotoIssue } from './lenderForm.js'
 import ThemeToggle from './ThemeToggle.jsx'
 import { getInitialTheme } from './theme.js'
@@ -173,7 +173,7 @@ function ListOutfitPage() {
 
     setSubmitting(true)
     try {
-      const response = await fetch('/api/submissions', { method: 'POST', body: formData })
+      const response = await submitOutfit(formData)
       let result
       try {
         result = await response.json()
