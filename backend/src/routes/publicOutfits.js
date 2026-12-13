@@ -5,6 +5,8 @@ import { rateLimit } from 'express-rate-limit'
 import Outfit from '../models/Outfit.js'
 import {
   CATEGORIES,
+  CATEGORIES_BY_AUDIENCE,
+  AUDIENCES,
   COMMISSION,
   MAX_DEPOSIT,
   MAX_OWNER_RENT,
@@ -76,10 +78,17 @@ router.get('/outfits', async (request, response, next) => {
   try {
     const filter = { status: 'approved', available: true }
     const category = parseFilter(request.query.category, CATEGORIES)
+    const audience = parseFilter(request.query.audience, AUDIENCES)
     const occasion = parseFilter(request.query.occasion, OCCASIONS)
     const size = parseFilter(request.query.size, SIZES)
 
-    if (category) filter.category = category
+    if (category && (!audience || CATEGORIES_BY_AUDIENCE[audience].includes(category))) {
+      filter.category = category
+    } else if (category && audience) {
+      filter.category = { $in: [] }
+    } else if (audience) {
+      filter.category = { $in: CATEGORIES_BY_AUDIENCE[audience] }
+    }
     if (occasion) filter.occasions = occasion
     if (size) filter.sizes = size
 

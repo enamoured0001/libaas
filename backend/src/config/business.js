@@ -1,6 +1,11 @@
 export const COMMISSION = 0.2
 
-export const CATEGORIES = ['Lehenga', 'Saree', 'Gown', 'Sherwani', 'Suit']
+export const CATEGORIES_BY_AUDIENCE = {
+  Women: ['Lehenga', 'Saree', 'Gown', 'Anarkali Suit', 'Salwar Suit', 'Indo-Western', 'Co-ord Set'],
+  Men: ['Sherwani', 'Kurta Set', 'Bandhgala', 'Suit', 'Tuxedo', 'Indo-Western Set', 'Nehru Jacket'],
+}
+export const AUDIENCES = Object.keys(CATEGORIES_BY_AUDIENCE)
+export const CATEGORIES = Object.values(CATEGORIES_BY_AUDIENCE).flat()
 export const OCCASIONS = ['Wedding', 'Sangeet', 'Party', 'Festival', 'Photoshoot']
 export const SIZES = ['XS', 'S', 'M', 'L', 'XL']
 

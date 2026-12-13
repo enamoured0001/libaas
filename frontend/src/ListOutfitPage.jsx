@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { getPublicConfig, submitOutfit } from './api.js'
+import { CATEGORY_GROUPS } from './categories.js'
 import { calculateCustomerPrice, getPhotoIssue } from './lenderForm.js'
 import ThemeToggle from './ThemeToggle.jsx'
 import { getInitialTheme } from './theme.js'
 import './ListOutfitPage.css'
 
-const categories = ['Lehenga', 'Saree', 'Gown', 'Sherwani', 'Suit']
 const occasions = ['Wedding', 'Sangeet', 'Party', 'Festival', 'Photoshoot']
 const sizes = ['XS', 'S', 'M', 'L', 'XL']
 const money = new Intl.NumberFormat('en-IN', {
@@ -290,7 +290,11 @@ function ListOutfitPage() {
                     <span>Category</span>
                     <select name="category" value={fields.category} onChange={updateField} required>
                       <option value="" disabled>Choose a category</option>
-                      {categories.map((item) => <option value={item} key={item}>{item}</option>)}
+                      {Object.entries(CATEGORY_GROUPS).map(([audience, items]) => (
+                        <optgroup label={audience} key={audience}>
+                          {items.map((item) => <option value={item} key={item}>{item}</option>)}
+                        </optgroup>
+                      ))}
                     </select>
                   </label>
                   <label className="form-field">

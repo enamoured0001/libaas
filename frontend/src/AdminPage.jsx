@@ -3,9 +3,9 @@ import { deleteAdminOutfit, getAdminOutfits, loginAdmin, updateAdminOutfit } fro
 import { createLenderContactUrl } from './booking.js'
 import ThemeToggle from './ThemeToggle.jsx'
 import { getInitialTheme } from './theme.js'
+import { CATEGORY_GROUPS } from './categories.js'
 import './AdminPage.css'
 
-const categories = ['Lehenga', 'Saree', 'Gown', 'Sherwani', 'Suit']
 const occasions = ['Wedding', 'Sangeet', 'Party', 'Festival', 'Photoshoot']
 const sizes = ['XS', 'S', 'M', 'L', 'XL']
 const tabs = [
@@ -240,7 +240,11 @@ function EditListingDialog({ outfit, saving, error, onClose, onSave }) {
             <label className="admin-field">
               <span>Category</span>
               <select value={fields.category} required onChange={(event) => setFields({ ...fields, category: event.target.value })}>
-                {categories.map((category) => <option key={category}>{category}</option>)}
+                {Object.entries(CATEGORY_GROUPS).map(([audience, items]) => (
+                  <optgroup label={audience} key={audience}>
+                    {items.map((category) => <option key={category}>{category}</option>)}
+                  </optgroup>
+                ))}
               </select>
             </label>
             <label className="admin-field">

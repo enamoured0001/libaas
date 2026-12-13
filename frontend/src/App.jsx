@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getOutfits, getPublicConfig } from './api.js'
+import { AUDIENCES, CATEGORY_GROUPS } from './categories.js'
 import { calculateBill, calculateRentalDays, createWhatsAppBookingUrl } from './booking.js'
 import AdminPage from './AdminPage.jsx'
 import ListOutfitPage from './ListOutfitPage.jsx'
@@ -7,7 +8,6 @@ import ThemeToggle from './ThemeToggle.jsx'
 import { getInitialTheme } from './theme.js'
 import './App.css'
 
-const categories = ['Lehenga', 'Saree', 'Gown', 'Sherwani', 'Suit']
 const occasions = ['Wedding', 'Sangeet', 'Party', 'Festival', 'Photoshoot']
 const sizes = ['XS', 'S', 'M', 'L', 'XL']
 const money = new Intl.NumberFormat('en-IN', {
@@ -364,6 +364,7 @@ function Storefront() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [search, setSearch] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
+  const [audience, setAudience] = useState('')
   const [category, setCategory] = useState('')
   const [occasion, setOccasion] = useState('')
   const [size, setSize] = useState('')
@@ -393,7 +394,7 @@ function Storefront() {
     const controller = new AbortController()
     const requestedPage = page
     getOutfits(
-      { search: debouncedSearch, category, occasion, size, sort, page: requestedPage },
+      { search: debouncedSearch, audience, category, occasion, size, sort, page: requestedPage },
       controller.signal,
     ).then((result) => {
       setOutfits((current) => {
@@ -420,7 +421,7 @@ function Storefront() {
       }
     })
     return () => controller.abort()
-  }, [debouncedSearch, category, occasion, size, sort, page, retry])
+  }, [debouncedSearch, audience, category, occasion, size, sort, page, retry])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -433,7 +434,7 @@ function Storefront() {
     return () => controller.abort()
   }, [])
 
-  const hasFilters = Boolean(debouncedSearch || category || occasion || size || sort !== 'newest')
+  const hasFilters = Boolean(debouncedSearch || audience || category || occasion || size || sort !== 'newest')
   const closeDetails = useMemo(() => () => setSelectedOutfit(null), [])
 
   function reloadFromFirstPage() {
@@ -448,6 +449,7 @@ function Storefront() {
     reloadFromFirstPage()
     setSearch('')
     setDebouncedSearch('')
+    setAudience('')
     setCategory('')
     setOccasion('')
     setSize('')
@@ -514,23 +516,19 @@ function Storefront() {
             <p className="section-aside">Browse by style or occasion.</p>
           </div>
 
-          <div className="category-row" aria-label="Filter by category">
-            <button
-              type="button"
-              className={`category-chip ${category === '' ? 'is-selected' : ''}`}
-              aria-pressed={category === ''}
-              onClick={() => { reloadFromFirstPage(); setCategory('') }}
-            >All looks</button>
-            {categories.map((item) => (
-              <button
-                type="button"
-                className={`category-chip ${category === item ? 'is-selected' : ''}`}
-                aria-pressed={category === item}
-                key={item}
-                onClick={() => { reloadFromFirstPage(); setCategory(category === item ? '' : item) }}
-              >{item}</button>
+          <div className="audience-row" aria-label="Shop by collection">
+            <button type="button" className={`audience-tab ${audience === '' ? 'is-selected' : ''}`} aria-pressed={audience === ''} onClick={() => { reloadFromFirstPage(); setAudience(''); setCategory('') }}>All</button>
+            {AUDIENCES.map((item) => (
+              <button type="button" className={`audience-tab ${audience === item ? 'is-selected' : ''}`} aria-pressed={audience === item} key={item} onClick={() => { reloadFromFirstPage(); setAudience(audience === item ? '' : item); setCategory('') }}>{item}</button>
             ))}
           </div>
+
+          {audience && <div className="category-row" aria-label={`Filter ${audience.toLowerCase()} outfits by category`}>
+            <button type="button" className={`category-chip ${category === '' ? 'is-selected' : ''}`} aria-pressed={category === ''} onClick={() => { reloadFromFirstPage(); setCategory('') }}>All styles</button>
+            {CATEGORY_GROUPS[audience].map((item) => (
+              <button type="button" className={`category-chip ${category === item ? 'is-selected' : ''}`} aria-pressed={category === item} key={item} onClick={() => { reloadFromFirstPage(); setCategory(category === item ? '' : item) }}>{item}</button>
+            ))}
+          </div>}
 
           <div className="filter-bar">
             <label className="search-field">

@@ -509,6 +509,40 @@ h3 {
   text-align: right;
 }
 
+.audience-row {
+  display: flex;
+  width: fit-content;
+  gap: 3px;
+  margin-bottom: 13px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.audience-tab {
+  min-width: 76px;
+  min-height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.audience-tab.is-selected {
+  background: var(--plum);
+  color: #fff;
+}
+
+:root[data-theme='dark'] .audience-tab.is-selected {
+  background: var(--marigold);
+  color: #2b1033;
+}
+
 .category-row {
   display: flex;
   gap: 8px;

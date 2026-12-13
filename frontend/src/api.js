@@ -16,6 +16,7 @@ async function readJson(response, fallbackMessage) {
 export async function getOutfits(filters, signal) {
   const params = new URLSearchParams()
   if (filters.search.trim()) params.set('search', filters.search.trim())
+  if (filters.audience) params.set('audience', filters.audience)
   if (filters.category) params.set('category', filters.category)
   if (filters.occasion) params.set('occasion', filters.occasion)
   if (filters.size) params.set('size', filters.size)
