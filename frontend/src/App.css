@@ -1671,7 +1671,7 @@ a.whatsapp-button:hover {
   }
 
   .outfit-card-photo-wrap {
-    aspect-ratio: 0.72;
+    aspect-ratio: 0.66;
   }
 
   .outfit-card-photo,
@@ -1682,12 +1682,35 @@ a.whatsapp-button:hover {
   }
 
   .outfit-card-copy {
-    gap: 6px;
-    padding: 11px 10px 12px;
+    gap: 5px;
+    padding: 9px 10px 10px;
   }
 
   .outfit-card-name {
-    font-size: 15px;
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .card-arrow {
+    display: none;
+  }
+
+  .outfit-card-area {
+    font-size: 9px;
+  }
+
+  .outfit-price {
+    font-size: 14px;
+  }
+
+  .outfit-price small,
+  .outfit-deposit {
+    font-size: 8px;
   }
 
   .card-arrow {
@@ -1800,8 +1823,8 @@ a.whatsapp-button:hover {
   .dialog-gallery {
     position: relative;
     min-height: 0;
-    height: 38dvh;
-    max-height: 310px;
+    height: 44dvh;
+    max-height: 370px;
   }
 
   .dialog-main-photo,
